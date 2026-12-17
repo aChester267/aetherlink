@@ -27,13 +27,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build Windows binary with PyInstaller
-        run: |
-          pyinstaller --noconfirm --clean --onefile --windowed ^
-            --name AetherLink ^
-            --collect-submodules remote_suite ^
-            --hidden-import pynput.keyboard._win32 ^
-            --hidden-import pynput.mouse._win32 ^
-            main.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name AetherLink --collect-submodules remote_suite --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 main.py
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -79,13 +73,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build Ubuntu binary with PyInstaller
-        run: |
-          pyinstaller --noconfirm --clean --onefile --windowed \
-            --name AetherLink \
-            --collect-submodules remote_suite \
-            --hidden-import pynput.keyboard._xorg \
-            --hidden-import pynput.mouse._xorg \
-            main.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name AetherLink --collect-submodules remote_suite --hidden-import pynput.keyboard._xorg --hidden-import pynput.mouse._xorg main.py
 
       - name: Upload Ubuntu artifact
         uses: actions/upload-artifact@v4
