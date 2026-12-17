@@ -1,0 +1,7 @@
+PyQt6>=6.6.0
+mss>=9.0.1
+Pillow>=10.2.0
+pynput>=1.7.6
+psutil>=5.9.8
+python-xlib>=0.33; sys_platform == "linux"
+pyinstaller>=6.6.0
